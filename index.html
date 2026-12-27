@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>A flower for you</title>
+<meta name="claude:search" content="A small cheer-up page. Tap the closed buds and a small bouquet blooms with a kind message, and another tap shows the next note. A digital flower card on a deep blue evening background.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito:wght@400;600&display=swap">
+<style>
+/* one centered flower, message beneath it; single evening look */
+:root{color-scheme:dark;--bg:#14213d;--glow:#2b3f6b;--ink:#fdf6f0;--soft:#b9c3dc;--p1:#dfe2ee;--p2:#f1f2f8;--p3:#ffffff;--edge:#b9bfd6;--gold:#ffd166;--leaf:#6fae8c}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 35%,var(--glow),var(--bg) 70%) var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;text-align:center}
+main{min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 1.9rem/1.25 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+#flower{background:none;border:0;padding:0;width:min(360px,100%);border-radius:24px}
+.sway{animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg)}}
+#flower svg{width:100%;display:block;overflow:visible}
+.petal{transform-origin:0 0;transform:rotate(var(--a)) scale(var(--c));transition:transform 1.4s cubic-bezier(.3,1.3,.5,1) var(--d)}
+.open .petal{transform:rotate(var(--o)) scale(1)}
+#msg{font:400 1.25rem/1.55 Fraunces,Georgia,serif;max-width:28ch;min-height:6.2em;margin:0}
+#next{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 24px;font-weight:600}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fall{position:fixed;top:-24px;width:12px;height:18px;border-radius:50% 0 50% 50%;background:var(--p2);opacity:.9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(400deg)}}
+@media (prefers-reduced-motion:reduce){.petal{transition:none}.sway{animation:none}.fall{display:none}}
+</style>
+<main>
+  <h1 id="title">Someone made you a flower</h1>
+  <button id="flower" aria-label="Open the bouquet">
+    <svg viewBox="-150 -125 300 310" aria-hidden="true">
+      <defs>
+        <radialGradient id="white" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#cfd9a0"/><stop offset=".3" stop-color="#f1f1e4"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+        <radialGradient id="blush" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#e2607f"/><stop offset=".55" stop-color="#f7a6b9"/><stop offset="1" stop-color="#ffe3e9"/></radialGradient>
+        <radialGradient id="lav" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset="0" stop-color="#7d65c1"/><stop offset=".55" stop-color="#b7a3ea"/><stop offset="1" stop-color="#ede6ff"/></radialGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ad3a5"/><stop offset="1" stop-color="#2f7652"/></linearGradient>
+        <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#3a4266" flood-opacity=".4"/></filter>
+      </defs>
+      <g id="bouquet"></g>
+    </svg>
+  </button>
+  <p id="msg" aria-live="polite">Tap the flower to open it 🌸</p>
+  <button id="next" hidden>One more</button>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',root=document.getElementById('bouquet');
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+function leaf(x,y,rot,len){const l=el('g',{transform:`translate(${x} ${y}) rotate(${rot})`},root),w=len*.32;
+  el('path',{d:`M0 0 C ${len*.25} ${-w} ${len*.75} ${-w} ${len} 0 C ${len*.75} ${w} ${len*.25} ${w} 0 0Z`,fill:'url(#lg)'},l);
+  el('path',{d:`M2 0 Q ${len*.5} -3 ${len*.92} 0`,stroke:'#c4e6c8','stroke-width':.9,fill:'none'},l)}
+// stems
+['M-78 -8 Q -30 60 0 112 Q 14 140 30 172','M0 -40 Q 3 50 0 112 L 0 178','M80 -2 Q 32 62 0 112 Q -14 140 -30 172'].forEach(d=>el('path',{d,stroke:'#4f9468','stroke-width':5,fill:'none','stroke-linecap':'round'},root));
+leaf(-12,88,200,100);leaf(12,88,-20,100);leaf(-8,70,232,112);leaf(8,70,-52,112);leaf(0,50,-90,150);
+// little white buds on fine sprigs
+[[-112,-62],[-128,-30],[-96,-84],[104,-70],[126,-38],[84,-98],[-40,-112],[44,-114],[-122,22],[124,24]].forEach(([x,y])=>{
+  el('path',{d:`M0 100 Q ${x*.45} ${y*.2+30} ${x} ${y}`,stroke:'#76ad86','stroke-width':1.2,fill:'none'},root);
+  [[0,0,4.5],[-7,6,3.2],[6,7,3.6]].forEach(([dx,dy,r])=>{el('circle',{cx:x+dx,cy:y+dy,r,fill:'#fff'},root);el('circle',{cx:x+dx,cy:y+dy,r:r*.3,fill:'#f4c430'},root)})});
+function flower(x,y,scale,color,layers,delay,swayFor){
+  const at=el('g',{transform:`translate(${x} ${y}) scale(${scale})`},root);
+  const g=el('g',{class:'sway'},at);g.style.animationDelay=swayFor+'s';
+  layers.forEach(([n,s,off],layer)=>{
+    for(let i=0;i<n;i++){
+      const v=Math.sin(i*7.3+layer*3.1),L=98*s*(1+v*.05),W=(34*s+4)*(1-v*.08);
+      const a=360/n*i+off+v*5,closed=((i/(n-1))-.5)*44;
+      const p=el('g',{class:'petal',filter:'url(#sh)'},g);
+      el('path',{d:`M0 0 C ${-W*.45} ${-L*.18} ${-W} ${-L*.55} ${-W*.62} ${-L*.84} C ${-W*.4} ${-L*1.02} ${-W*.1} ${-L*.97} ${v*3} ${-L} C ${W*.3} ${-L*1.03} ${W*.55} ${-L*.94} ${W*.68} ${-L*.8} C ${W} ${-L*.52} ${W*.45} ${-L*.18} 0 0Z`,fill:`url(#${color})`},p);
+      [-.3,0,.3].forEach(k=>el('path',{d:`M0 ${-L*.1} Q ${W*k*.9} ${-L*.45} ${W*k} ${-L*(.82-Math.abs(k)*.3)}`,stroke:'#8d91ab','stroke-width':.6,fill:'none',opacity:.35},p));
+      p.style.setProperty('--a',closed+'deg');p.style.setProperty('--o',(((a+180)%360)-180)+'deg');
+      p.style.setProperty('--c',.55+layer*.05);p.style.setProperty('--d',(delay+layer*.2+i*.03)+'s');
+    }
+  });
+  el('circle',{r:13,fill:'#e0b840'},g);
+  for(let i=1;i<40;i++){const r=2.6*Math.sqrt(i),t=i*2.39996;el('circle',{cx:r*Math.cos(t),cy:r*Math.sin(t),r:1.9,fill:i%3?'#ffd34d':'#c8901c'},g)}
+}
+const small=[[7,1,0],[7,.75,26],[5,.52,10]];
+flower(-78,-8,.55,'blush',small,.5,-2);
+flower(80,-2,.53,'lav',small,.9,-4);
+flower(0,-26,.88,'white',[[8,1,0],[8,.82,22],[7,.63,8],[5,.44,40]],0,0);
+// ribbon
+[['M-3 118 C -40 96 -48 134 -3 124Z'],['M3 118 C 40 96 48 134 3 124Z'],['M-4 124 Q -14 146 -26 158 L -14 156 L -12 168 Q -2 142 3 126Z'],['M4 124 Q 14 146 28 156 L 16 156 L 16 168 Q 2 142 -3 126Z']].forEach(([d])=>el('path',{d,fill:'#f7a6b9',stroke:'#e2607f','stroke-width':1},root));
+el('ellipse',{cx:0,cy:121,rx:8,ry:7,fill:'#e2607f'},root);
+const notes=[
+ "I promised you a flower.",
+ "Smile count: below normal range. Please repeat the test after opening this flower.",
+ "Some people make others' days better. Today it's your turn to get one.",
+ "Go easy on yourself today. You're doing better than you think.",
+ "Breaking news: evil person caught giving you a flower.",
+ "This flower is part of my evil plan. Step one: you smile.",
+ "Evil fee for this flower: one smile pic. Payment is optional.",
+ "Evil people are great listeners. Nothing you say will bother me.",
+ "Sharing a sad day isn't bothering me. I'm happy to listen.",
+ "The end. Come back to this flower whenever you need it.",
+ "Your Evil Friend"
+];
+let i=-1;
+const f=document.getElementById('flower'),m=document.getElementById('msg'),b=document.getElementById('next');
+function rain(){for(let k=0;k<18;k++){const d=document.createElement('span');d.className='fall';d.style.left=Math.random()*95+'%';d.style.animationDuration=3+Math.random()*3+'s';d.style.animationDelay=Math.random()*1.5+'s';d.onanimationend=()=>d.remove();document.body.appendChild(d)}}
+function show(){i=(i+1)%notes.length;m.textContent=notes[i];b.textContent=i===notes.length-1?'Start again':'One more'}
+f.onclick=()=>{if(f.classList.contains('open'))return;f.classList.add('open');document.getElementById('title').textContent='For Dr. Hajar';show();b.hidden=false;rain()};
+b.onclick=show;
+</script>
+
+</body></html>
