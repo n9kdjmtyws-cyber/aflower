@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#193329"><title>A Christmas letter for Dr. Hajar</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff1d7;--gold:#efbf76;--berry:#923b4b;--forest:#193329}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 32%,#694238,#293c30 53%,#13271f);color:var(--cream);font-family:system-ui,sans-serif}
+#garland,#snow{position:fixed;pointer-events:none}
+#garland{top:0;width:100%;height:75px}
+#garland svg,#snow{width:100%;height:100%}
+#snow{inset:0}
+#sound{position:fixed;right:14px;top:14px;z-index:5;background:#24372c;border:1px solid #efbf7677;border-radius:30px;padding:9px 14px;color:var(--cream);font:inherit;font-size:.8rem;cursor:pointer}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:85px 20px 40px;gap:14px}
+.kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0}
+h1{font:400 clamp(2rem,6vw,3.5rem)/1.12 Georgia,serif;margin:0;text-wrap:balance}
+#intro{font:400 clamp(1rem,3vw,1.25rem)/1.5 Georgia,serif;max-width:37ch;margin:0;color:#f3ddc2}
+#card{position:relative;width:min(330px,84vw);height:238px;margin:22px 0 4px;perspective:900px;filter:drop-shadow(0 12px 18px #120b0870)}
+.envelope-back,.envelope-front,.flap{position:absolute;left:0;width:100%;border-radius:8px}
+.envelope-back{top:54px;height:172px;background:linear-gradient(145deg,#d4a175,#a66d52)}
+.flap{top:54px;height:100px;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#ffe4bc,#d4a175);transform-origin:top;z-index:3;transition:transform .65s ease,opacity .25s .45s}
+.envelope-front{top:54px;height:172px;z-index:4;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);background:linear-gradient(150deg,#f3cda0,#c18a62);border-radius:8px}
+.mini-letter{position:absolute;z-index:2;left:9%;width:82%;height:150px;top:65px;background:repeating-linear-gradient(transparent 0 17px,#ad876740 18px 19px),#fff0d1;border-radius:5px;box-shadow:0 2px 7px #503c3444;transition:transform .95s .38s cubic-bezier(.2,.8,.25,1)}
+.seal{position:absolute;z-index:5;left:50%;top:119px;transform:translateX(-50%);width:64px;height:64px;border:1px solid #d8898c;border-radius:50%;background:radial-gradient(circle at 32% 24%,#c85d69,#8a3043);box-shadow:0 4px 9px #5e293a88,inset 0 0 0 4px #a64252;color:#ffe2ce;font-size:1.7rem;display:grid;place-items:center;transition:opacity .25s,transform .25s;cursor:pointer}
+#open{background:transparent;border:0;color:var(--cream);font:600 1.1rem system-ui,sans-serif;padding:10px 20px;cursor:pointer}
+#open span{color:#ff9da6;display:inline-block;animation:pulse 1.8s ease-in-out infinite}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.opened .flap{transform:rotateX(180deg);opacity:0}
+.opened .mini-letter{transform:translateY(-105px)}
+.opened .seal{opacity:0;pointer-events:none;transform:translateX(-50%) scale(.7)}
+#letter{width:min(520px,100%);color:#51372e;background:linear-gradient(120deg,#fff2d9,#f0d7b2);border:1px solid #e4bd8e;border-radius:8px;box-shadow:0 16px 42px #0b160f70;text-align:left;padding:clamp(22px,5vw,42px);position:relative;transform-origin:top center}
+#letter[hidden],#open[hidden]{display:none}
+#letter.revealed{animation:unfold .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes unfold{from{opacity:0;transform:translateY(-65px) scaleY(.65)}to{opacity:1;transform:translateY(0) scaleY(1)}}
+#letter h2{font:400 1.8rem Georgia,serif;margin:0 0 18px;color:#873747}
+#letter p{font:400 clamp(1.05rem,3vw,1.22rem)/1.65 Georgia,serif;margin:0 0 17px}
+#letter .sign{font-style:italic;color:#873747;margin-bottom:0}
+#card.done{height:105px;margin:0;transform:scale(.48);transform-origin:center top;transition:height .5s,transform .5s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="garland" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas>
+<button id="sound" aria-pressed="false">♫ Music off</button>
+<main>
+<p class="kicker">December 31 · A winter letter</p>
+<h1 id="heading">A letter for Dr. Hajar</h1>
+<p id="intro">It’s cold outside. Come in for a minute. I saved you a little warmth before the year ends. 🤍</p>
+<div id="card">
+<div class="envelope-back"></div><div class="mini-letter"></div><div class="flap"></div><div class="envelope-front"></div>
+<button class="seal" id="seal" aria-label="Open the letter">♥</button>
+</div>
+<button id="open">Click me <span>♥</span></button>
+<article id="letter" hidden tabindex="-1">
+<h2>Dear Dr. Hajar,</h2>
+<p>Before the countdown, I wanted to say something. I’m glad I got to know you this year. Even our smallest conversations have meant something to me.</p>
+<p>I know this year had days that asked too much of you. I hope you give yourself credit for getting through them. I’m really glad you’re here. 🤍</p>
+<p>If you could take one thing into the new year, I hope it would be a little peace, a little joy, and the courage to trust yourself when the next step feels uncertain.</p>
+<p>Here’s to 2027. May you find rest when you need it, people who make you feel at home, and plenty of reasons to laugh. Your evil friend will be around to add a few more. 🤍</p>
+<p class="sign">Happy New Year,<br>Your Evil Friend ♥</p>
+</article>
+</main>
+<script>
+// Evergreen garland with warm lights and winter berries.
+let sprigs='';
+for(let i=0;i<36;i++){
+ const x=i*32,y=12+12*Math.sin(i*.31);
+ sprigs+=`<g transform="translate(${x} ${y}) rotate(${i%2?18:-18})"><path d="M-25 0 Q0 -10 28 0 Q0 13 -25 0" fill="#244b35"/>
+ <path d="M-20 0 l18 -11 M-10 1 l20 -12 M0 2 l20 -9 M-17 1 l18 9 M-5 2 l20 9" stroke="#537b53" stroke-width="3" stroke-linecap="round"/>
+ ${i%3===0?'<circle cx="0" cy="10" r="4" fill="#c45256"/><circle cx="7" cy="8" r="3" fill="#e18b73"/>':''}
+ ${i%4===0?'<circle cx="0" cy="17" r="8" fill="#ffd28a" opacity=".22"/><circle cx="0" cy="17" r="3" fill="#ffe0a0"/>':''}</g>`;
+}
+document.querySelector('#garland').innerHTML='<svg viewBox="0 0 1100 65" preserveAspectRatio="xMidYMin slice">'+sprigs+'</svg>';
+
+
+const audio=new Audio('./snowman.mp3');audio.loop=true;audio.volume=.65;
+const sound=document.querySelector('#sound');
+function sync(){sound.textContent=audio.paused?'♫ Music off':'♫ Music on';sound.setAttribute('aria-pressed',String(!audio.paused))}
+audio.addEventListener('play',sync);audio.addEventListener('pause',sync);
+function play(){audio.play().catch(()=>{sound.textContent='♫ Play music'})}
+sound.onclick=()=>audio.paused?play():audio.pause();
+
+
+const card=document.querySelector('#card'),letter=document.querySelector('#letter'),openButton=document.querySelector('#open'),seal=document.querySelector('#seal');
+let opened=false;
+function openLetter(){
+ if(opened)return;
+ opened=true;
+ if(audio.paused)play();
+ card.classList.add('opened');openButton.hidden=true;seal.disabled=true;
+ const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1300;
+ setTimeout(()=>{
+  card.classList.add('done');
+  letter.hidden=false;letter.classList.add('revealed');letter.focus({preventScroll:true});
+  letter.scrollIntoView({behavior:delay?'smooth':'instant',block:'nearest'});
+ },delay);
+}
+openButton.onclick=openLetter;seal.onclick=openLetter;
+const canvas=document.querySelector('#snow'),c=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,flakes=[];
+function size(){w=innerWidth;h=innerHeight;const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0);flakes=Array.from({length:Math.floor(w*h/10500)},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.8,p:Math.random()*6.28,v:.25+Math.random()*.65}))}
+function snow(t){c.clearRect(0,0,w,h);for(const f of flakes){if(!reduce){f.y+=f.v;f.x+=Math.sin(t/1800+f.p)*.35;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5}c.globalAlpha=.35+f.r*.2;c.fillStyle='#fff1d7';c.beginPath();c.arc(f.x,f.y,f.r,0,Math.PI*2);c.fill()}c.globalAlpha=1;if(!reduce)requestAnimationFrame(snow)}
+addEventListener('resize',()=>{size();if(reduce)snow(0)});size();requestAnimationFrame(snow);
+
+
+</script></body></html>
